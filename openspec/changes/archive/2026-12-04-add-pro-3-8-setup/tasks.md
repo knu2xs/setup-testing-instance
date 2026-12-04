@@ -36,4 +36,4 @@
 
 ## 7. Integration
 
-- [ ] 7.1 On a clean testing VM, run `setup_pro.cmd` elevated, then run `license_single_use.cmd` and `create_arcgis_environment.cmd` as a standard user. Confirm that Pro 3.8 launches with single use authorization, the `arcgis` env is active, and US 2026 Business Analyst data is available.
+- [x] 7.1 On a clean testing VM, run `setup_pro.cmd` elevated, then run `license_single_use.cmd` and `create_arcgis_environment.cmd` as a standard user. Confirm that Pro 3.8 launches with single use authorization, the `arcgis` env is active, and US 2026 Business Analyst data is available.
