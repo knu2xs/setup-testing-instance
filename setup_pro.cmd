@@ -38,12 +38,15 @@ setx /M path "%path%;C:\Program Files\Microsoft VS Code\bin"
 
 choco install git 
 
-choco install anaconda3
-setx /M path "%path%;C:\tools\Anaconda3;C:\tools\Anaconda3\condabin"
-
-choco install dotnet-8.0-desktopruntime
+REM ArcGIS Pro 3.8 requires .NET Desktop Runtime 10; the unpinned package can resolve to a newer major version.
+choco install dotnet-10.0-desktopruntime
 
 choco install webview2-runtime
+
+REM Miniconda documented silent install: https://www.anaconda.com/docs/getting-started/miniconda/install
+curl.exe -L -o "C:\setup\Miniconda3-latest-Windows-x86_64.exe" "https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe"
+START /WAIT "" "C:\setup\Miniconda3-latest-Windows-x86_64.exe" /InstallationType=AllUsers /RegisterPython=0 /AddToPath=0 /S /D=C:\ProgramData\miniconda3
+setx /M path "%path%;C:\ProgramData\miniconda3\condabin"
 
 CALL refreshenv
 
@@ -51,6 +54,6 @@ START /WAIT msiexec.exe /i "C:\setup\pro\ArcGISPro.msi" /qb ALLUSERS=1 SOFTWARE_
 
 IF NOT EXIST "C:/data/ba_data" MKDIR "C:/data/ba_data"
 
-CALL robocopy "\\redarchive4\business_analyst_public\US_2025\Builds\3.5.1.6\ESRI_BA_2025_US_Data_Update" "C:/data/ba_data/usa_2025" /mir /mt /z
+CALL robocopy "\\esri.com\departments\Archive\business_analyst_public\US_2026\Builds\3.7.0.10\ESRI_BA_2026_US_Data_Update" "C:/data/ba_data/usa_2026" /mir /mt /z
 
-CALL "%PROGRAMFILES%\ArcGIS\Pro\bin\DataLicInstall.exe" "\\redarchive4\business_analyst_public\US_2025\Builds\3.5.1.6\SDLICs\Internal-BA-USA-2025-NAT-MPI-06_06_26.sdlic"
+CALL "%PROGRAMFILES%\ArcGIS\Pro\bin\DataLicInstall.exe" "\\esri.com\departments\Archive\business_analyst_public\US_2026\Builds\3.7.0.10\SDLICs_US_2026\Internal-BA-USA-2026-NAT-MPI-06_15_27.sdlic"

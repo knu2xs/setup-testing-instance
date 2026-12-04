@@ -17,10 +17,15 @@
         - 7Zip
         - Git
         - VSCode
-        - Anaconda3
         
+    - Install .NET Desktop Runtime 10 and WebView2 Runtime (ArcGIS Pro 3.8 prerequisites).
+
+    - Download and silently install Miniconda for all users to `C:\ProgramData\miniconda3` using the [documented installer](https://www.anaconda.com/docs/getting-started/miniconda/install).
+
     - Install ArcGIS Pro for all users.
 
-4. Optional: Install single-use license by running `license-single-use.cmd` as the current user (_not Administrator_).
+    - Copy US 2026 Business Analyst data to `C:\data\ba_data\usa_2026` and install its data license.
 
-5. Optional: Setup `arcgis` Conda environment by running `create_arcgis_environment.cmd` as the current user (_not Administrator_). This clones the default `arcgispro-py3` environment and sets ArcGIS Pro to use the new `arcgis` environment.
+4. Optional: Install single-use license by running `license_single_use.cmd` as the current user (_not Administrator_).
+
+5. Optional: Setup `arcgis` Conda environment by running `create_arcgis_environment.cmd` as the current user (_not Administrator_). This clones the default `arcgispro-py3` environment and sets ArcGIS Pro to use the new `arcgis` environment. Because Miniconda is installed for all users, the environment is usually created under `%USERPROFILE%\.conda\envs\arcgis`.
